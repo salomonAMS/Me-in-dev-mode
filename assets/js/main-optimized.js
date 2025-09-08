@@ -531,6 +531,9 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(initializeProjectCardsAnimation, 400); // Animation des cartes de projet
     setTimeout(enhanceProjectCardsInteraction, 500); // Interactions améliorées des cartes
     
+    // Initialisation du menu burger mobile
+    setTimeout(initializeMobileBurgerMenu, 100);
+    
     // Nettoyage des will-change après les animations
     setTimeout(() => {
         const animatedElements = document.querySelectorAll('.animate-in');
@@ -540,4 +543,84 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }, 3000);
+    
+    // Fonction pour le menu burger mobile
+    function initializeMobileBurgerMenu() {
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const body = document.body;
+        
+        if (!navToggle || !navMenu) return;
+        
+        // Toggle du menu
+        navToggle.addEventListener('click', function() {
+            const isActive = navToggle.classList.contains('active');
+            
+            if (isActive) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        });
+        
+        // Fermer le menu quand on clique sur un lien
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                closeMenu();
+            });
+        });
+        
+        // Fermer le menu avec Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && navToggle.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+        
+        // Fermer le menu si on clique sur l'overlay
+        document.addEventListener('click', function(e) {
+            if (body.classList.contains('menu-open') && 
+                !navToggle.contains(e.target) && 
+                !navMenu.contains(e.target)) {
+                closeMenu();
+            }
+        });
+        
+        function openMenu() {
+            navToggle.classList.add('active');
+            navMenu.classList.add('active');
+            body.classList.add('menu-open');
+            navToggle.setAttribute('aria-expanded', 'true');
+            body.style.overflow = 'hidden'; // Empêcher le scroll du body
+        }
+        
+        function closeMenu() {
+            navToggle.classList.remove('active');
+            body.classList.remove('menu-open');
+            
+            // Animation de fermeture vers le haut
+            navMenu.style.animation = 'slideUpPanel 0.5s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards';
+            
+            // Supprimer l'overlay
+            const overlay = document.querySelector('body::before');
+            if (overlay) {
+                overlay.style.animation = 'fadeOutOverlay 0.3s ease-out forwards';
+            }
+            
+            setTimeout(() => {
+                navMenu.classList.remove('active');
+                navMenu.style.animation = '';
+                navToggle.setAttribute('aria-expanded', 'false');
+                body.style.overflow = ''; // Restaurer le scroll du body
+            }, 500);
+        }
+        
+        // Gestion du redimensionnement de la fenêtre
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768 && navToggle.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+    }
 });

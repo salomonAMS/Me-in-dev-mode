@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Test Menu Burger - Portfolio</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .device-frame {
+            border: 3px solid #333;
+            border-radius: 20px;
+            padding: 20px 10px;
+            margin: 20px 0;
+            background: #000;
+        }
+        .device-screen {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 600px;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+        .device-info {
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #666;
+        }
+        .note {
+            background: #e8f4ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #007acc;
+            margin: 20px 0;
+        }
+        .success {
+            background: #e8f5e8;
+            border-left-color: #28a745;
+        }
+        .feature-list {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🍔 Test Menu Burger Mobile - Portfolio Salomon</h1>
+        
+        <div class="note success">
+            <strong>✅ Menu Burger Implémenté !</strong>
+            <p>Le menu de navigation est maintenant caché derrière un bouton hamburger sur mobile pour une meilleure expérience utilisateur.</p>
+        </div>
+
+        <div class="feature-list">
+            <h3>🎯 Fonctionnalités du Menu Burger :</h3>
+            <ul>
+                <li><strong>Animation fluide</strong> : Transition douce de 0.3s</li>
+                <li><strong>Bouton animé</strong> : Transformation en X quand ouvert</li>
+                <li><strong>Menu plein écran</strong> : Overlay sur toute la hauteur</li>
+                <li><strong>Animation des liens</strong> : Apparition progressive des éléments</li>
+                <li><strong>Fermeture intelligente</strong> : Clic sur lien, Escape, clic extérieur</li>
+                <li><strong>Responsive</strong> : Désactivation automatique sur desktop</li>
+                <li><strong>Accessibilité</strong> : Support clavier et aria-expanded</li>
+                <li><strong>Bouton d'action</strong> : Affiché en bas du menu mobile</li>
+            </ul>
+        </div>
+
+        <h2>📱 Test iPhone SE (375px)</h2>
+        <div class="device-frame" style="width: 375px; margin: 0 auto;">
+            <div class="device-info">iPhone SE - 375px</div>
+            <div class="device-screen">
+                <iframe src="index.html"></iframe>
+            </div>
+        </div>
+
+        <h2>📱 Test Android (360px)</h2>
+        <div class="device-frame" style="width: 360px; margin: 0 auto;">
+            <div class="device-info">Android Standard - 360px</div>
+            <div class="device-screen">
+                <iframe src="index.html"></iframe>
+            </div>
+        </div>
+
+        <h2>📱 Test Petit écran (320px)</h2>
+        <div class="device-frame" style="width: 320px; margin: 0 auto;">
+            <div class="device-info">iPhone SE (1ère gen) - 320px</div>
+            <div class="device-screen">
+                <iframe src="index.html"></iframe>
+            </div>
+        </div>
+
+        <div class="note">
+            <h3>🧪 Comment tester :</h3>
+            <ol>
+                <li><strong>Cliquez sur le bouton ☰</strong> (3 lignes) en haut à droite</li>
+                <li><strong>Vérifiez l'animation</strong> : Le bouton doit se transformer en X</li>
+                <li><strong>Testez la navigation</strong> : Les liens doivent apparaître avec animation</li>
+                <li><strong>Fermez le menu</strong> : Cliquez sur un lien ou sur X</li>
+                <li><strong>Testez sur votre téléphone</strong> pour l'expérience réelle</li>
+            </ol>
+        </div>
+
+        <div class="note success">
+            <h3>🎉 Avantages du Menu Burger :</h3>
+            <ul>
+                <li><strong>Espace optimisé</strong> : Plus de place pour le contenu principal</li>
+                <li><strong>UX moderne</strong> : Interface familière pour les utilisateurs mobile</li>
+                <li><strong>Navigation claire</strong> : Menu plein écran facile à utiliser</li>
+                <li><strong>Performance</strong> : Animations optimisées avec CSS et JS</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

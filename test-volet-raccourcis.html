@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Test Menu Volet Raccourcis - Portfolio</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .device-frame {
+            border: 3px solid #333;
+            border-radius: 20px;
+            padding: 20px 10px;
+            margin: 20px 0;
+            background: #000;
+        }
+        .device-screen {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 600px;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+        .device-info {
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #666;
+        }
+        .note {
+            background: #e8f4ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #007acc;
+            margin: 20px 0;
+        }
+        .success {
+            background: #e8f5e8;
+            border-left-color: #28a745;
+        }
+        .feature-list {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .layout-demo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #0d1117;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 16px;
+            position: relative;
+        }
+        .brand-demo {
+            font-weight: bold;
+            color: #2ea043;
+        }
+        .burger-demo {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .burger-line-demo {
+            width: 22px;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            transition: all 0.3s ease;
+        }
+        .panel-demo {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0;
+            transform: translateY(-100%);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .panel-demo.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .panel-demo::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            background: #666;
+            border-radius: 2px;
+        }
+        .demo-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.8;
+        }
+        .layout-demo:hover .panel-demo {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>📱 Menu Volet de Raccourcis - Portfolio Salomon</h1>
+        
+        <div class="note success">
+            <strong>✅ Menu Volet de Raccourcis Implémenté !</strong>
+            <p>Le menu s'ouvre maintenant comme le volet de raccourcis d'un téléphone avec "Salomon AMS" et le hamburger sur la même ligne.</p>
+        </div>
+
+        <div class="feature-list">
+            <h3>🎯 Design Style Volet de Raccourcis :</h3>
+            <div class="layout-demo">
+                <div class="brand-demo">Salomon AMS</div>
+                <div class="burger-demo">
+                    <div class="burger-line-demo"></div>
+                    <div class="burger-line-demo"></div>
+                    <div class="burger-line-demo"></div>
+                </div>
+                <div class="panel-demo">
+                    <div class="demo-link">Accueil</div>
+                    <div class="demo-link">À propos</div>
+                    <div class="demo-link">Projets</div>
+                    <div class="demo-link">Contact</div>
+                </div>
+            </div>
+            <p><em>↑ Survolez pour voir l'animation du volet</em></p>
+            
+            <ul>
+                <li><strong>Disposition horizontale</strong> : Logo et burger sur la même ligne</li>
+                <li><strong>Hauteur partielle</strong> : 60% de l'écran (comme un volet)</li>
+                <li><strong>Coins arrondis</strong> : Border-radius en bas seulement</li>
+                <li><strong>Ombre élégante</strong> : Box-shadow pour l'effet de profondeur</li>
+                <li><strong>Indicateur de glissement</strong> : Petite barre en bas du volet</li>
+                <li><strong>Overlay sombre</strong> : Arrière-plan semi-transparent</li>
+            </ul>
+        </div>
+
+        <div class="feature-list">
+            <h3>🎨 Améliorations UX :</h3>
+            <ul>
+                <li><strong>Animation naturelle</strong> : Cubic-bezier pour un mouvement fluide</li>
+                <li><strong>Fermeture par overlay</strong> : Clic en dehors ferme le menu</li>
+                <li><strong>Pas de bouton X</strong> : Interface plus épurée</li>
+                <li><strong>Position du bouton</strong> : Optimisée pour l'usage mobile</li>
+                <li><strong>Hauteur adaptative</strong> : Ajustée selon la taille d'écran</li>
+                <li><strong>Navbar fixe</strong> : Logo et burger restent visibles</li>
+                <li><strong>Z-index optimisé</strong> : Couches bien organisées</li>
+            </ul>
+        </div>
+
+        <h2>📱 Test iPhone SE (375px)</h2>
+        <div class="device-frame" style="width: 375px; margin: 0 auto;">
+            <div class="device-info">iPhone SE - 375px</div>
+            <div class="device-screen">
+                <iframe src="index.html"></iframe>
+            </div>
+        </div>
+
+        <h2>📱 Test Android Standard (360px)</h2>
+        <div class="device-frame" style="width: 360px; margin: 0 auto;">
+            <div class="device-info">Android Standard - 360px</div>
+            <div class="device-screen">
+                <iframe src="index.html"></iframe>
+            </div>
+        </div>
+
+        <h2>📱 Test Petit écran (320px)</h2>
+        <div class="device-frame" style="width: 320px; margin: 0 auto;">
+            <div class="device-info">iPhone 5 - 320px</div>
+            <div class="device-screen">
+                <iframe src="index.html"></iframe>
+            </div>
+        </div>
+
+        <div class="note">
+            <h3>🧪 Test du Menu Volet :</h3>
+            <ol>
+                <li><strong>Vérifiez la disposition</strong> : Logo et burger sur la même ligne</li>
+                <li><strong>Cliquez sur ☰</strong> : Le volet doit descendre partiellement</li>
+                <li><strong>Observez l'animation</strong> : Mouvement fluide et naturel</li>
+                <li><strong>Testez la fermeture</strong> : Clic sur overlay ou lien</li>
+                <li><strong>Vérifiez l'indicateur</strong> : Petite barre en bas du volet</li>
+                <li><strong>Testez sur votre téléphone</strong> : Expérience complète</li>
+            </ol>
+        </div>
+
+        <div class="note success">
+            <h3>📲 Comparaison avec les Volets de Raccourcis :</h3>
+            <ul>
+                <li><strong>iOS Control Center</strong> : Même principe d'ouverture partielle</li>
+                <li><strong>Android Quick Settings</strong> : Animation similaire du haut</li>
+                <li><strong>Notification Panels</strong> : Fermeture par clic extérieur</li>
+                <li><strong>Hauteur optimale</strong> : Ni trop grand, ni trop petit</li>
+                <li><strong>Geste familier</strong> : Interface reconnue par les utilisateurs</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
